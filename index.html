@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staggered Love Animation</title>
+    <style>
+        /* Dark background to make the glow pop */
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        #ui {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* The styles extracted and corrected from your image */
+        #ui .love_word {
+            color: #ea80b0;
+            font-size: 1.4rem;
+            /* Combines the translateY and rotateZ from the image */
+            transform: translateY(-100%) rotateZ(-30deg);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        /* The animation logic from the image */
+        #ui .love_horizontal {
+            display: inline-block;
+            animation: horizontal 10000ms infinite alternate ease-in-out;
+            /* Corrected the calc usage from the image */
+            animation-delay: calc(var(--i) * -300ms);
+        }
+
+        /* Defining the 'horizontal' animation movement */
+        @keyframes horizontal {
+            0% {
+                transform: translateX(-20px) translateY(0px);
+            }
+            100% {
+                transform: translateX(20px) translateY(-50px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui">
+        <div class="love_horizontal" style="--i:1">
+            <div class="love_word">Love</div>
+        </div>
+        <div class="love_horizontal" style="--i:2">
+            <div class="love_word">Code</div>
+        </div>
+        <div class="love_horizontal" style="--i:3">
+            <div class="love_word">Create</div>
+        </div>
+        <div class="love_horizontal" style="--i:4">
+            <div class="love_word">Magic</div>
+        </div>
+    </div>
+
+</body>
+</html>
